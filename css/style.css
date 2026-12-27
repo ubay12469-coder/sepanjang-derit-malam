@@ -4,7 +4,7 @@
   padding: 0;
   user-select: none;
   -webkit-user-select: none;
-  touch-action: none;
+  -webkit-tap-highlight-color: transparent;
 }
 
 html,
@@ -18,15 +18,21 @@ body,
   color: #e5e7eb;
 }
 
+#game-container {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+
 .hidden {
   display: none !important;
 }
 
-/* Vignette gelap & garis scanline halus */
 #screen-vignette {
   position: fixed;
   inset: 0;
-  z-index: 15;
+  z-index: 10;
   pointer-events: none;
   background: radial-gradient(circle at center, transparent 36%, rgba(0, 0, 0, 0.88) 100%);
 }
@@ -34,7 +40,7 @@ body,
 #screen-scanlines {
   position: fixed;
   inset: 0;
-  z-index: 16;
+  z-index: 12;
   pointer-events: none;
   opacity: 0.16;
   background: repeating-linear-gradient(
@@ -61,18 +67,17 @@ body,
   pointer-events: none;
 }
 
-/* --- MAIN MENU HOROR --- */
 .menu-screen {
   position: fixed;
   inset: 0;
-  z-index: 50;
+  z-index: 80;
   display: flex;
   align-items: center;
   justify-content: center;
   padding: 24px;
   background:
     radial-gradient(circle at 50% 20%, rgba(127, 29, 29, 0.24), transparent 55%),
-    linear-gradient(180deg, rgba(6, 7, 10, 0.94), rgba(2, 3, 5, 0.99));
+    linear-gradient(180deg, rgba(6, 7, 10, 0.95), rgba(2, 3, 5, 0.99));
 }
 
 .menu-content,
@@ -228,6 +233,14 @@ body,
   color: #9ca3af;
 }
 
+.diag-text {
+  margin-top: 12px;
+  font-size: 11px;
+  line-height: 1.4;
+  color: #fca5a5;
+  min-height: 16px;
+}
+
 .intro-box {
   background: rgba(10, 11, 16, 0.96);
   border: 1px solid rgba(220, 38, 38, 0.35);
@@ -243,7 +256,6 @@ body,
   margin-bottom: 20px;
 }
 
-/* --- KELOPAK MATA --- */
 .eyelid {
   position: fixed;
   left: 0;
@@ -260,13 +272,19 @@ body,
 body.eyes-closed .eyelid.top,
 body.eyes-closed .eyelid.bottom { height: 52%; }
 
-/* --- HUD GAMEPLAY --- */
+#game-hud {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  pointer-events: none;
+}
+
 #hud-top {
   position: fixed;
   top: 12px;
   left: 12px;
   right: 86px;
-  z-index: 20;
+  z-index: 42;
   pointer-events: none;
   display: flex;
   flex-direction: column;
@@ -320,7 +338,8 @@ body.eyes-closed .eyelid.bottom { height: 52%; }
   position: fixed;
   top: 12px;
   right: 12px;
-  z-index: 25;
+  z-index: 45;
+  pointer-events: auto;
 }
 
 .role-btn {
@@ -338,7 +357,9 @@ body.eyes-closed .eyelid.bottom { height: 52%; }
   position: fixed;
   left: 14px;
   bottom: 16px;
-  z-index: 20;
+  z-index: 45;
+  pointer-events: auto;
+  touch-action: none;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -357,6 +378,7 @@ body.eyes-closed .eyelid.bottom { height: 52%; }
   color: #e5e7eb;
   font-size: 11px;
   font-weight: 700;
+  touch-action: none;
 }
 
 .ctrl-btn:active {
@@ -369,7 +391,9 @@ body.eyes-closed .eyelid.bottom { height: 52%; }
   position: fixed;
   right: 14px;
   bottom: 16px;
-  z-index: 20;
+  z-index: 45;
+  pointer-events: auto;
+  touch-action: none;
   display: flex;
   flex-direction: column;
   gap: 10px;
@@ -385,6 +409,7 @@ body.eyes-closed .eyelid.bottom { height: 52%; }
   text-transform: uppercase;
   letter-spacing: 0.6px;
   color: #ffffff;
+  touch-action: none;
 }
 
 .action-btn:active {
@@ -411,7 +436,7 @@ body.eyes-closed .eyelid.bottom { height: 52%; }
 #modal-overlay {
   position: fixed;
   inset: 0;
-  z-index: 60;
+  z-index: 90;
   background: rgba(2, 3, 6, 0.92);
   display: flex;
   align-items: center;
