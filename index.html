@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Sepanjang Derit Malam - Horor 3D</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://unpkg.com/three@0.169.0/build/three.module.js"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div id="game-container"></div>
+  <div id="screen-vignette"></div>
+  <div id="screen-scanlines"></div>
+
+  <!-- MAIN MENU HOROR -->
+  <div id="main-menu" class="menu-screen">
+    <div class="menu-content">
+      <div class="menu-badge-row">
+        <span class="menu-tag">HOROR LOKAL • 3D</span>
+        <span class="menu-spec">BUS • WARUNG • KABUT</span>
+      </div>
+      <h1 class="menu-title">SEPANJANG<br /><span>DERIT MALAM</span></h1>
+      <p class="menu-subtitle">Bus mati di tengah jalan. Jajanan warung memanggil. Jangan menoleh ke belakang.</p>
+
+      <div id="menu-buttons" class="menu-btn-group">
+        <button id="btn-mode-solo" class="menu-btn primary" type="button">Masuk Sendiri (1P)</button>
+        <button id="btn-mode-coop" class="menu-btn secondary" type="button">Mabar 1 Jaringan (2P)</button>
+        <button id="btn-open-story" class="menu-btn ghost" type="button">Alur Teror</button>
+      </div>
+
+      <div id="coop-panel" class="hidden menu-panel">
+        <h3>Pilih Sosok Pemain</h3>
+        <div class="role-select-row">
+          <button id="pick-p1" class="pick-btn active" type="button">Pemain 1</button>
+          <button id="pick-p2" class="pick-btn" type="button">Pemain 2</button>
+        </div>
+        <button id="btn-start-coop" class="menu-btn primary" type="button">Mulai Mabar</button>
+        <button id="btn-back-coop" class="menu-btn ghost" type="button">Kembali</button>
+      </div>
+
+      <div id="story-panel" class="hidden menu-panel">
+        <h3>Alur Teror</h3>
+        <p class="story-desc">
+          Bus malam mogok di jalan sepi dan hanya menyisakan kalian. Pergilah ke warung yang ramai, beli jajanan tradisional, lalu habiskan.
+          Saat mata terbuka kembali, bus sudah hilang dan kabut menyelimuti jalan. Cari jalan keluar, <b>jangan menoleh ke belakang</b> saat ada suara memanggil, dan sorotkan <b>Flash HP</b> ke arah Genderuwo.
+        </p>
+        <button id="btn-back-story" class="menu-btn ghost" type="button">Kembali</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- PROLOG SEBELUM MASUK GAMEPLAY -->
+  <div id="intro-overlay" class="hidden menu-screen">
+    <div class="intro-box">
+      <div class="menu-tag">MALAM ITU</div>
+      <p id="intro-text">Mesin bus mendadak mati di jalan gelap. Di kejauhan, cahaya warung tampak ramai...</p>
+      <button id="btn-enter-game" class="menu-btn primary" type="button">Melangkah Keluar</button>
+    </div>
+  </div>
+
+  <!-- Kelopak mata tutup & buka -->
+  <div id="eyelid-top" class="eyelid top"></div>
+  <div id="eyelid-bottom" class="eyelid bottom"></div>
+
+  <!-- HUD GAMEPLAY -->
+  <div id="game-hud" class="hidden">
+    <div id="crosshair"></div>
+
+    <div id="hud-top">
+      <div id="status-badge">Babak 1: Warung Malam</div>
+      <div id="mission-text">Jalan menuju warung lalu tekan Interaksi untuk membeli jajanan tradisional.</div>
+      <div id="flash-meter">Flash HP: <span id="flash-value">100</span>%</div>
+    </div>
+
+    <div id="role-bar">
+      <button id="btn-menu-pause" class="role-btn" type="button">Menu</button>
+    </div>
+
+    <div id="controls-left">
+      <button class="ctrl-btn" data-move="forward" type="button">MAJU</button>
+      <div class="ctrl-row">
+        <button class="ctrl-btn" data-move="left" type="button">KIRI</button>
+        <button class="ctrl-btn" data-move="backward" type="button">MUNDUR</button>
+        <button class="ctrl-btn" data-move="right" type="button">KANAN</button>
+      </div>
+      <div class="ctrl-row">
+        <button class="ctrl-btn" data-look="left" type="button">◀ TENGOK</button>
+        <button class="ctrl-btn" data-look="right" type="button">TENGOK ▶</button>
+      </div>
+    </div>
+
+    <div id="controls-right">
+      <button id="btn-interact" class="action-btn" type="button">INTERAKSI</button>
+      <button id="btn-flash" class="action-btn flash-off" type="button">FLASH HP</button>
+    </div>
+  </div>
+
+  <!-- Layar akhir -->
+  <div id="modal-overlay" class="hidden">
+    <div id="modal-box">
+      <h2 id="modal-title">Selesai</h2>
+      <p id="modal-desc"></p>
+      <button id="btn-restart" type="button">Ulangi Malam</button>
+    </div>
+  </div>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
